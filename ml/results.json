@@ -1,0 +1,135 @@
+{
+  "target": "system-wide daily trips",
+  "train_days": 112,
+  "test_days": 14,
+  "test_period": [
+    "2025-01-18",
+    "2025-01-31"
+  ],
+  "features": [
+    "dow",
+    "is_weekend",
+    "day_of_month",
+    "month",
+    "trend",
+    "lag_1",
+    "lag_2",
+    "lag_7",
+    "lag_14",
+    "rolling_7_mean",
+    "rolling_7_std",
+    "rolling_28_mean"
+  ],
+  "seasonal_naive_baseline": {
+    "mae": 24375.9,
+    "rmse": 29067.9,
+    "r2": -1.989,
+    "mape_pct": 41.96
+  },
+  "gradient_boosting": {
+    "mae": 12695.2,
+    "rmse": 17045.9,
+    "r2": -0.028,
+    "mape_pct": 23.91
+  },
+  "feature_importance": {
+    "trend": 0.401,
+    "rolling_28_mean": 0.346,
+    "lag_1": 0.106,
+    "rolling_7_mean": 0.034,
+    "lag_7": 0.028,
+    "day_of_month": 0.026,
+    "dow": 0.021,
+    "rolling_7_std": 0.017,
+    "lag_14": 0.008,
+    "lag_2": 0.007,
+    "month": 0.004,
+    "is_weekend": 0.003
+  },
+  "test_predictions": [
+    {
+      "date": "2025-01-18",
+      "actual": 61712,
+      "baseline_pred": 64580,
+      "model_pred": 86017
+    },
+    {
+      "date": "2025-01-19",
+      "actual": 43636,
+      "baseline_pred": 69263,
+      "model_pred": 78665
+    },
+    {
+      "date": "2025-01-20",
+      "actual": 32927,
+      "baseline_pred": 86488,
+      "model_pred": 67912
+    },
+    {
+      "date": "2025-01-21",
+      "actual": 49821,
+      "baseline_pred": 82223,
+      "model_pred": 55253
+    },
+    {
+      "date": "2025-01-22",
+      "actual": 55438,
+      "baseline_pred": 80093,
+      "model_pred": 54493
+    },
+    {
+      "date": "2025-01-23",
+      "actual": 65239,
+      "baseline_pred": 80214,
+      "model_pred": 58990
+    },
+    {
+      "date": "2025-01-24",
+      "actual": 71569,
+      "baseline_pred": 86782,
+      "model_pred": 72850
+    },
+    {
+      "date": "2025-01-25",
+      "actual": 61148,
+      "baseline_pred": 61712,
+      "model_pred": 63979
+    },
+    {
+      "date": "2025-01-26",
+      "actual": 66439,
+      "baseline_pred": 43636,
+      "model_pred": 62505
+    },
+    {
+      "date": "2025-01-27",
+      "actual": 79904,
+      "baseline_pred": 32927,
+      "model_pred": 72342
+    },
+    {
+      "date": "2025-01-28",
+      "actual": 89911,
+      "baseline_pred": 49821,
+      "model_pred": 68090
+    },
+    {
+      "date": "2025-01-29",
+      "actual": 92149,
+      "baseline_pred": 55438,
+      "model_pred": 77088
+    },
+    {
+      "date": "2025-01-30",
+      "actual": 87446,
+      "baseline_pred": 65239,
+      "model_pred": 79716
+    },
+    {
+      "date": "2025-01-31",
+      "actual": 68959,
+      "baseline_pred": 71569,
+      "model_pred": 79526
+    }
+  ]
+}
