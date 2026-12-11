@@ -1,0 +1,38 @@
+version: 2
+models:
+  - name: dim_station
+    columns:
+      - name: station_id
+        tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_day
+        tests: [unique, not_null]
+  - name: dim_rider_type
+    columns:
+      - name: rider_type
+        tests:
+          - unique
+          - accepted_values: {values: ['member', 'casual']}
+  - name: fact_trips
+    columns:
+      - name: ride_id
+        tests: [unique, not_null]
+      - name: start_station_id
+        tests:
+          - relationships: {to: ref('dim_station'), field: station_id}
+      - name: end_station_id
+        tests:
+          - relationships: {to: ref('dim_station'), field: station_id}
+      - name: trip_date
+        tests:
+          - relationships: {to: ref('dim_date'), field: date_day}
+      - name: rider_type
+        tests:
+          - relationships: {to: ref('dim_rider_type'), field: rider_type}
+  - name: mart_daily_station_demand
+    columns:
+      - name: station_id
+        tests: [not_null]
+      - name: departures
+        tests: [not_null]
