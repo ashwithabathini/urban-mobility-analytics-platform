@@ -1,0 +1,119 @@
+{
+  "generated_at": "2026-12-10T22:36:12.404876+00:00",
+  "warehouse": "/home/hatch/workspace/goals/secure-a-tech-industry-role/files/projects/urban-mobility-analytics-platform/data/warehouse.duckdb",
+  "checks_passed": 13,
+  "checks_total": 14,
+  "checks": [
+    {
+      "check": "bronze_row_count",
+      "passed": true,
+      "detail": "18,293,732 raw trips in bronze",
+      "value": 18293732
+    },
+    {
+      "check": "freshness_range",
+      "passed": true,
+      "detail": "trip start range 2024-08-31 00:01:54.626000 .. 2025-01-31 23:58:14.634000",
+      "value": {
+        "min": "2024-08-31 00:01:54.626000",
+        "max": "2025-01-31 23:58:14.634000"
+      }
+    },
+    {
+      "check": "duplicate_ride_ids",
+      "passed": true,
+      "detail": "0 duplicated ride_id values",
+      "value": 0
+    },
+    {
+      "check": "completeness_ride_id",
+      "passed": true,
+      "detail": "0 nulls (0.0% of rows)",
+      "value": {
+        "nulls": 0,
+        "pct": 0.0
+      }
+    },
+    {
+      "check": "completeness_started_at",
+      "passed": true,
+      "detail": "0 nulls (0.0% of rows)",
+      "value": {
+        "nulls": 0,
+        "pct": 0.0
+      }
+    },
+    {
+      "check": "completeness_ended_at",
+      "passed": true,
+      "detail": "0 nulls (0.0% of rows)",
+      "value": {
+        "nulls": 0,
+        "pct": 0.0
+      }
+    },
+    {
+      "check": "completeness_start_station_id",
+      "passed": true,
+      "detail": "13,027 nulls (0.071% of rows)",
+      "value": {
+        "nulls": 13027,
+        "pct": 0.071
+      }
+    },
+    {
+      "check": "completeness_end_station_id",
+      "passed": true,
+      "detail": "53,482 nulls (0.292% of rows)",
+      "value": {
+        "nulls": 53482,
+        "pct": 0.292
+      }
+    },
+    {
+      "check": "completeness_member_casual",
+      "passed": true,
+      "detail": "0 nulls (0.0% of rows)",
+      "value": {
+        "nulls": 0,
+        "pct": 0.0
+      }
+    },
+    {
+      "check": "schema_drift",
+      "passed": true,
+      "detail": "all expected bronze columns present",
+      "value": null
+    },
+    {
+      "check": "negative_durations",
+      "passed": false,
+      "detail": "319 trips end before they start",
+      "value": 319
+    },
+    {
+      "check": "rider_type_domain",
+      "passed": true,
+      "detail": "member_casual values: ['casual', 'member']",
+      "value": [
+        "casual",
+        "member"
+      ]
+    },
+    {
+      "check": "fact_reconciliation",
+      "passed": true,
+      "detail": "fact_trips 18,233,578 rows vs bronze 18,293,732 (99.67% retained after cleaning)",
+      "value": {
+        "fact_rows": 18233578,
+        "retained_pct": 99.67
+      }
+    },
+    {
+      "check": "fact_station_fk",
+      "passed": true,
+      "detail": "0 fact rows with unmatched start station",
+      "value": 0
+    }
+  ]
+}
