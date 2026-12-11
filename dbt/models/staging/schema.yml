@@ -1,0 +1,12 @@
+version: 2
+models:
+  - name: stg_trips
+    description: Cleaned trips (silver layer).
+    columns:
+      - name: ride_id
+        tests: [unique, not_null]
+      - name: rider_type
+        tests:
+          - accepted_values: {values: ['member', 'casual']}
+      - name: duration_minutes
+        tests: [not_null]
