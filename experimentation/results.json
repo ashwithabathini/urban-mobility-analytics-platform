@@ -1,0 +1,41 @@
+{
+  "design": {
+    "population": "casual riders (real volume below; assignment simulated)",
+    "baseline_conversion_assumed": 0.02,
+    "minimum_detectable_effect_relative": 0.1,
+    "alpha": 0.05,
+    "power": 0.8,
+    "required_n_per_arm": 80682,
+    "true_effect_used_in_simulation_relative": 0.15
+  },
+  "real_population_from_warehouse": {
+    "casual_trips": 3125173,
+    "total_trips": 18233578,
+    "days": 154,
+    "casual_share_pct": 17.14
+  },
+  "simulated_outcome": {
+    "n_control": 80682,
+    "n_treatment": 80682,
+    "conversions_control": 1543,
+    "conversions_treatment": 1831,
+    "rate_control": 0.01912,
+    "rate_treatment": 0.02269,
+    "absolute_lift": 0.00357,
+    "relative_lift_pct": 18.66,
+    "ci95_absolute": [
+      0.00217,
+      0.00497
+    ],
+    "z_statistic": 5.011,
+    "p_value": 5.419965691810802e-07,
+    "significant_at_0.05": true
+  },
+  "guardrail_trips_per_rider": {
+    "control_mean": 3.097,
+    "treatment_mean": 3.114,
+    "t_statistic": 1.912,
+    "p_value": 0.05583927435405773,
+    "verdict": "no significant degradation"
+  }
+}
